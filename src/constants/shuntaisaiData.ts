@@ -349,6 +349,61 @@ export const SHUNTAISAI_PRESETS: ShuntaisaiPreset[] = [
             { speed: '協力', stamina: '両道', power: '研鑽', guts: '不屈', wisdom: '特化' },
         ],
     },
+    {
+        id: 'joryoku_support',
+        name: '🌸 助力の支え回収ルート',
+        badge: '柔軟調整型',
+        description: 'Jr終了時に「絆→特化」「得意率→研鑽」、Cl終了時に「体力→協力」「ヒント→不屈」「助力→両道」へ転成。踏まない根性以外に助力を回して助力の支えを発動し、シニア後半は状況に応じて研鑽・特化・不屈を柔軟に入れ替えるルート！',
+        tenseiPairs: {
+            '特化': '絆',
+            '研鑽': '得意率',
+            '協力': '体力',
+            '不屈': 'ヒント',
+            '両道': '助力',
+        },
+        placements: [
+            // ① Jr.デビュー前
+            { speed: '絆', stamina: 'ヒント', power: '助力', guts: '体力', wisdom: '得意率' },
+            // ② Jr.デビュー後（合宿前）
+            { speed: '助力', stamina: '体力', power: '絆', guts: 'ヒント', wisdom: '得意率' },
+            // ③ Jr.12月後半終了時（★2つ転成：特化[絆]・研鑽[得意率] ＋ 残り：体力・ヒント・助力）
+            { speed: '研鑽', stamina: '体力', power: '助力', guts: 'ヒント', wisdom: '特化' },
+            // ④ Cl.6月後半終了時（合宿前）
+            { speed: '研鑽', stamina: '体力', power: '特化', guts: 'ヒント', wisdom: '助力' },
+            // ⑤ Cl.12月後半終了時（★残り3つ転成：協力[体力]・不屈[ヒント]・両道[助力]）
+            { speed: '協力', stamina: '両道', power: '研鑽', guts: '不屈', wisdom: '特化' },
+            // ⑥ Sr.6月後半終了時（合宿前〜終盤）
+            { speed: '協力', stamina: '両道', power: '不屈', guts: '研鑽', wisdom: '特化' },
+        ],
+    },
+    {
+        id: 'fullauto_wisdom2',
+        name: '🤖 賢さ2枚・フルオート因子周回ルート',
+        badge: '因子周回・SP特化',
+        description: '賢さ2・スピ1・パワ1・根性(スタ)1・吾妻編成でSP9,000超えも狙えるフルオート因子周回ルート！Jr終了時に「絆→特化」「得意率→研鑽」、Cl終了時に「ヒント→協力」「助力→不屈」「体力→両道」へ転成。（根性→スタ時はスタと根性を入れ替え）',
+        deckTypes: ['スピード', 'パワー', '根性', '賢さ', '賢さ'],
+        tenseiPairs: {
+            '特化': '絆',
+            '研鑽': '得意率',
+            '協力': 'ヒント',
+            '不屈': '助力',
+            '両道': '体力',
+        },
+        placements: [
+            // ① Jr.デビュー前
+            { speed: '体力', stamina: '得意率', power: '助力', guts: 'ヒント', wisdom: '絆' },
+            // ② Jr.デビュー後（合宿前）
+            { speed: '体力', stamina: '助力', power: '得意率', guts: 'ヒント', wisdom: '絆' },
+            // ③ Jr.12月後半終了時（★2つ転成：特化[絆]・研鑽[得意率] ＋ 残り：体力・助力・ヒント）
+            { speed: '体力', stamina: '助力', power: '特化', guts: 'ヒント', wisdom: '研鑽' },
+            // ④ Cl.6月後半終了時（合宿前）
+            { speed: '体力', stamina: '助力', power: '特化', guts: 'ヒント', wisdom: '研鑽' },
+            // ⑤ Cl.12月後半終了時（★残り3つ転成：協力[ヒント]・不屈[助力]・両道[体力]）
+            { speed: '研鑽', stamina: '不屈', power: '特化', guts: '両道', wisdom: '協力' },
+            // ⑥ Sr.6月後半終了時（合宿前〜終盤）
+            { speed: '研鑽', stamina: '不屈', power: '特化', guts: '両道', wisdom: '協力' },
+        ],
+    },
 ];
 
 export const DEFAULT_TENSEI_PAIRS: TenseiPairs = { ...SHUNTAISAI_PRESETS[0].tenseiPairs };
